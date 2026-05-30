@@ -1,0 +1,47 @@
+project:
+  name: "Financial Fraud Detection System"
+  version: "1.0.0"
+  author: "Fraud Analytics Team"
+
+paths:
+  raw_data: "../data/raw/"
+  processed_data: "../data/processed/"
+  models: "../data/models/"
+  figures: "../reports/figures/"
+
+datasets:
+  synthetic: "synthetic_fraud_dataset1.csv"
+  credit_card: "credit_card_fraud_dataset.csv"
+  financial: "financial_fraud_detection_dataset.csv"
+
+preprocessing:
+  test_size: 0.2
+  random_state: 42
+  smote_random_state: 42
+
+models:
+  random_state: 42
+  cv_folds: 5
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+  decision_tree:
+    max_depth: 10
+    min_samples_split: 5
+  random_forest:
+    n_estimators: 200
+    max_depth: 15
+    min_samples_split: 5
+  gradient_boosting:
+    n_estimators: 200
+    learning_rate: 0.1
+    max_depth: 6
+  mlp:
+    hidden_layer_sizes: [128, 64, 32]
+    max_iter: 300
+    alpha: 0.001
+
+threshold:
+  fraud_risk_score: 0.5
+  high_risk: 0.75
+  low_risk: 0.3
